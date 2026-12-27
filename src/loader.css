@@ -1,0 +1,132 @@
+/* Loading screen from naviyagaming.github.io/portfolio/css/components.css */
+body:has(#loading-screen:not(.fade-out)){overflow:hidden}
+#loading-screen{font:400 16px/1.5 Poppins,Manrope,sans-serif}
+#loading-screen *{box-sizing:border-box}
+/* LOADING SCREEN */
+#loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    background-color: #1e1e20;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.7s ease;
+}
+
+#loading-screen.fade-out {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.logo-container { margin-bottom: 60px; }
+
+.svg-logo {
+    width: min(350px, 86vw);
+    height: auto;
+    overflow: visible;
+}
+
+.draw-path {
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 8px rgba(193, 168, 10, 0.623));
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+}
+
+@keyframes writeText { to { stroke-dashoffset: 0; } }
+
+.path-P      { animation: writeText 1.5s ease-out 0.0s forwards; }
+.path-A      { animation: writeText 5s ease-in 0.0s forwards;}
+.path-e      { animation: writeText 3s ease-in-out 0.5s forwards; }
+.path-l      { animation: writeText 4s ease-out 1s forwards; }
+.path-i-stem { animation: writeText 4s ease-in-out 0.8s forwards; }
+.path-leaf   { animation: writeText 2s ease-in-out 0.8s forwards; }
+.path-x-1    { animation: writeText 3s ease-out 0.8s forwards; }
+.path-x-2    { animation: writeText 3s ease-out 0.8s forwards; }
+.path-I      { animation: writeText 2s ease-in-out 0.8s forwards; }
+
+.loading-wrapper {
+    width: min(400px, 84vw);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    padding: 2px;
+    position: relative;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: #ffffff;
+    border-radius: 20px;
+    width: 0%;
+    position: relative;
+    animation: fillBar 2.6s cubic-bezier(0.4, 0.0, 0.2, 1) forwards;
+}
+
+.progress-fill::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 12px;
+    background: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px 4px rgba(255, 255, 255, 0.9), 0 0 20px 8px rgba(255, 255, 255, 0.4);
+}
+
+@keyframes fillBar {
+    0% { width: 0%; }
+    100% { width: 100%; }
+}
+
+.loading-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #888888;
+    text-transform: uppercase;
+}
+
+.percentage {
+    font-weight: bold;
+    color: #ffffff;
+    letter-spacing: 1px;
+}
+
+.loader-footer {
+    position: absolute;
+    bottom: 40px;
+    font-size: 10px;
+    letter-spacing: 6px;
+    color: #555555;
+    text-transform: uppercase;
+    text-align: center;
+    width: 100%;
+}
+@media(max-width:560px){
+  .loader-footer{padding:0 14px;letter-spacing:2px;line-height:2;font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  #loading-screen{display:none}
+}

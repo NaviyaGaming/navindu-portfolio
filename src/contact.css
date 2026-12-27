@@ -1,0 +1,94 @@
+#contact{
+  --chat-green:#087d42;--spot:#70dfb239;--dot:#345d8727;--spark:#1693667a;
+  --ambient:#aacdfc29;--gutter:max(7.5%,calc((100% - 1420px)/2));
+  width:100%;padding-inline:var(--gutter);position:relative;isolation:isolate;
+}
+.night #contact{
+  --chat-green:#25d366;--spot:#1cd89325;--dot:#98b7ed29;--spark:#69f1be80;--ambient:#3775f326;
+}
+.contact-light,.contact-light:before,.contact-light:after{
+  position:absolute;inset:0;pointer-events:none;
+}
+.contact-light{
+  z-index:-1;overflow:hidden;
+  background:radial-gradient(circle at 80% 44%,var(--ambient),transparent 48%),
+    radial-gradient(circle,var(--dot) 1px,transparent 1.25px) center/25px 25px;
+  mask-image:linear-gradient(transparent,black 14%,black 86%,transparent);
+}
+.contact-light:before,.contact-light:after{content:"";opacity:0;transition:opacity .36s}
+.contact-light.lit:before,.contact-light.lit:after{opacity:1}
+.contact-light:before{
+  width:680px;height:680px;inset:-340px auto auto -340px;
+  background:radial-gradient(closest-side,var(--spot),transparent);
+  transform:translate3d(var(--px,0px),var(--py,0px),0);transition:transform .18s ease-out,opacity .4s;
+}
+.contact-light:after{
+  background:radial-gradient(circle,var(--spark) 1.4px,transparent 1.7px) center/25px 25px;
+  mask-image:radial-gradient(180px at var(--px) var(--py),black,transparent);
+}
+.whatsapp-link{
+  display:block;position:relative;width:fit-content;max-width:100%;z-index:1;
+  color:color-mix(in srgb,var(--chat-green) var(--attraction,0%),var(--ink));
+  transition:color .19s ease-out;
+}
+.whatsapp-link::before{content:"";position:absolute;inset:-16px -18px}
+.whatsapp-link:is(:hover,:focus-visible,:active){color:var(--chat-green)}
+.chat-title,#contact .socials svg{
+  display:block;pointer-events:none;
+  transform:translate(var(--mx,0px),var(--my,0px));
+  transition:transform .24s cubic-bezier(.2,.85,.23,1);
+}
+.chat-mark{
+  position:absolute;top:0;left:0;display:flex;align-items:center;gap:7px;width:max-content;
+  padding:9px 15px 9px 11px;border-radius:30px;color:white;background:var(--chat-green);
+  font:750 14px/1.25 Manrope,Arial,sans-serif;letter-spacing:0;
+  pointer-events:none;opacity:0;box-shadow:0 5px 18px #0c56351a;
+  transform:translate(var(--chat-x,45%),var(--chat-y,45%)) scale(.8);
+  transition:opacity .15s;
+}
+.night .chat-mark{color:#062617}
+.whatsapp-link:is(.near,:hover) .chat-mark{
+  opacity:1;transform:translate(var(--chat-x,45%),var(--chat-y,45%));
+}
+.whatsapp-link:focus-visible:not(:hover) .chat-mark{
+  opacity:1;transform:none;top:auto;bottom:100%;left:0;
+}
+#contact .socials{gap:5px;margin-left:-11px}
+#contact .socials a{height:46px;width:46px;transform:none;border-radius:50%}
+#contact .socials a:is(:hover,:focus-visible,:active){color:var(--brand);background:color-mix(in srgb,var(--brand) 9%,transparent)}
+#contact .socials [aria-label="GitHub"]{--brand:#181717}
+.night #contact .socials [aria-label="GitHub"]{--brand:#fff}
+#contact .socials [aria-label="LinkedIn"]{--brand:#0a66c2}
+#contact .socials [aria-label="Instagram"]{--brand:#e1306c}
+#contact .socials [aria-label="YouTube"]{--brand:#ff0000}
+#contact .socials a:is(:hover,:focus-visible) svg{scale:1.1}
+#contact .email button{width:44px;height:44px}
+#contact .email a{min-width:0;min-height:44px}
+#contact .email span:empty{display:none}
+#contact .contact-form :is(input,textarea,button){min-height:48px;max-width:100%;scroll-margin-block:92px 28px}
+#contact .contact-form textarea{min-height:108px}
+#contact .contact-form :is(input,textarea):focus{border-color:var(--blue)}
+@media(max-width:1200px){#contact{--gutter:6%}}
+@media(hover:none),(pointer:coarse){
+  #contact .whatsapp-link .chat-mark{position:static;transform:none;opacity:1;margin-top:13px;box-shadow:none}
+  #contact .whatsapp-link:before{inset:-5px}
+  #contact .socials{gap:8px}
+}
+@media(max-width:800px){
+  #contact{padding-bottom:max(24px,env(safe-area-inset-bottom));gap:22px}
+  #contact h2{font-size:clamp(25px,7.1vw,44px)}
+  #contact .contact-form input,#contact .contact-form textarea{font-size:16px;padding:12px 14px}
+  #contact .contact-form button{justify-self:stretch;justify-content:center;gap:12px}
+  #contact .email{gap:4px;margin-block:8px}
+  #contact .email a{font-size:clamp(12px,3.8vw,17px)}
+  #contact .email button{flex:none}
+  #contact .socials svg{width:23px;height:23px}
+  #contact .contact-form{gap:16px}
+  #contact .contact-form label{gap:6px}
+  footer a{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){
+  #contact .chat-title,#contact .socials svg,#contact .whatsapp-link .chat-mark{transform:none;transition:none}
+  #contact .whatsapp-link .chat-mark{position:static;opacity:1;margin-top:12px}
+  #contact .socials a:is(:hover,:focus-visible) svg{scale:1}
+}
